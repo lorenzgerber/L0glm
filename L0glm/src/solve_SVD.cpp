@@ -32,7 +32,7 @@ Rcpp::List solve_dense_SVD(const Eigen::Map<Eigen::MatrixXd> &A,
   return L0glm::svd_solve(L0glm::DenseRef(A),L0glm::DenseRef(b),svd,precond,threshold).list(3);
 }
 // [[Rcpp::export]]
-Rcpp::List solve_sparse_SVD(const Eigen::MappedSparseMatrix<double> &A,
+Rcpp::List solve_sparse_SVD(const Eigen::Map<Eigen::SparseMatrix<double> > &A,
     const Eigen::Map<Eigen::MatrixXd> b,unsigned int svd=0,unsigned int precond=0,double threshold=0) {
   if(svd>1)Rcpp::warning("No valid SVD requested -- using JacobiSVD.");
   if(precond>3)Rcpp::warning("No valid JacobiSVD preconditioner requested -- using ColPivHouseholderQRPreconditioner.");
